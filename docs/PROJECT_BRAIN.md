@@ -10,9 +10,9 @@ A living research and implementation brief for **chromolaena-invasion-frontier**
 | Project title | Mapping the Invasion Frontier: Modelling the Potential Distribution of Chromolaena odorata in India |
 | Focal species | *Chromolaena odorata* |
 | Geographic focus | India; analytical extent and background region to be justified |
-| Core method | MaxEnt with climate, elevation, and Sentinel-2 NDVI predictors |
+| Core method | Python elapid MaxEnt with climate, elevation, and Sentinel-2 NDVI predictors; explicitly use the scikit-learn solver initially |
 | Design principle | Species-specific research with configuration-driven, reusable processing code |
-| Current phase | Research setup; source inspection and documentation completed |
+| Current phase | Preparation scaffold: audit command, notebook, YAML configs and raster checks; modelling and ecological analysis remain pending |
 
 ## Verified inputs
 
@@ -77,11 +77,11 @@ workbook.close()
 | Occurrence CRS and provenance | Dataset documentation or confirmation from the provider. |
 | Study and background regions | Ecological justification, sampling coverage, and boundary provenance. |
 | Repeated records and spatial thinning | Record context, raster cell occupancy, and sensitivity to sampling density. |
-| Final grid | Explicit CRS, resolution, origin, extent, and valid-cell mask. |
+| Final grid extent and mask | EPSG:4326 and native WorldClim 30 arc-seconds selected; inherit reference transform once boundary and predictor coverage are resolved. |
 | Elevation product | Product availability, coverage, release, and processing requirements. |
 | NDVI period | Observation dates where available, cloud coverage, and seasonal relevance. |
 | Predictor subset | Ecological rationale and correlation assessment within the analytical region. |
-| Model implementation | MaxEnt software version, Java requirements if applicable, and pinned tooling. |
+| Model API verification | elapid chosen, scikit-learn solver initially; inspect installed API before fitting and record actual version. No Java GUI dependency assumed. |
 | Background sampling and validation | Bias assessment, reproducible seeds, spatial separation, and sufficient records per fold. |
 | Model settings | Candidate feature classes, regularisation values, and documented selection criterion. |
 | Licensing | Code-license choice and source-data redistribution permissions. |
@@ -89,6 +89,12 @@ workbook.close()
 WorldClim's 1970–2000 baseline and a recent Sentinel-2 composite represent different periods. Document that limitation when choosing the composite; see [WorldClim 2.1](https://www.worldclim.org/data/worldclim21.html) and the [Sentinel-2 surface reflectance catalog](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED).
 
 ## Implementation sequence
+
+Implementation details are maintained in [architecture](ARCHITECTURE.md),
+[workflow](WORKFLOW.md) and [resolution policy](RESOLUTION.md). The initial
+notebook is [01_occurrence_audit.ipynb](../notebooks/01_occurrence_audit.ipynb).
+The scaffold records scientific decisions as unresolved `null` settings rather
+than silently selecting boundaries, NDVI periods or spatial block sizes.
 
 1. **Occurrence audit:** export the focal species with source identifiers; validate numeric coordinates, CRS, and spatial plausibility; create an exclusions log and an occurrence map.
 2. **Spatial contract:** specify study boundary, background region, output grid, and shared mask in configuration.

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chromolaena-sdm"
+version = "0.1.0"
+description = "Reproducible presence-background SDM for Chromolaena odorata in India"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "openpyxl>=3.1,<4",
+  "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+geo = [
+  "rasterio>=1.4,<2",
+  "geopandas>=1.0,<2",
+  "shapely>=2.0,<3",
+  "pyproj>=3.6,<4",
+]
+model = ["chromolaena-sdm[geo]", "elapid>=1.0,<2", "scikit-learn>=1.5,<2"]
+notebooks = ["jupyterlab>=4,<5", "matplotlib>=3.8,<4"]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+chromolaena-sdm = "chromolaena_sdm.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chromolaena_sdm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

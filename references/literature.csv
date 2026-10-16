@@ -1,0 +1,8 @@
+key,title,url,role
+worldclim21,WorldClim 2.1 historical climate data,https://www.worldclim.org/data/worldclim21.html,Climate product and resolution
+fick2017,WorldClim 2 new 1-km spatial resolution climate surfaces for global land areas,https://doi.org/10.1002/joc.5086,Climate dataset citation
+elapid,elapid documentation,https://earth-chris.github.io/elapid/,Python MaxEnt implementation
+elapid_install,elapid installation guide,https://earth-chris.github.io/elapid/install/,Solver differences and optional glmnet
+merow2013,A practical guide to MaxEnt for modeling species distributions,https://doi.org/10.1111/j.1600-0587.2013.07872.x,Modelling choices and interpretation
+sentinel2,Harmonized Sentinel-2 surface reflectance,https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED,NDVI input
+rasterio,Resampling,https://rasterio.readthedocs.io/en/stable/topics/resampling.html,Grid resampling

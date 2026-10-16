@@ -6,13 +6,13 @@
 
 ### Modelling the Potential Distribution of *Chromolaena odorata* in India
 
-Reproducible species distribution modelling using MaxEnt, climate data, elevation, Sentinel-2 NDVI, GIS, and AI-assisted geospatial workflows.
+Python-first, reproducible species distribution modelling using elapid MaxEnt, climate data, elevation, Sentinel-2 NDVI, GIS, and AI-assisted geospatial workflows.
 
 **India · Statistical ecology · Presence-only modelling · Reproducible research**
 
-[Research question](#research-question) · [Data](#data-and-predictors) · [Workflow](#the-modelling-workflow) · [Getting started](#getting-started) · [Project brain](docs/PROJECT_BRAIN.md)
+[Architecture](docs/ARCHITECTURE.md) · [Workflow](docs/WORKFLOW.md) · [30 arc-second grid](docs/RESOLUTION.md) · [Starter notebook](notebooks/01_occurrence_audit.ipynb) · [Getting started](#getting-started) · [Project brain](docs/PROJECT_BRAIN.md)
 
-> **Project status — research setup.** The assignment brief and occurrence workbook are available. The workflow below is the implementation plan; environmental layers, modelling code, fitted models, and evaluation results have yet to be added. The artwork illustrates the workflow and does not depict model predictions.
+> **Project status — runnable preparation scaffold.** Occurrence auditing, a starter notebook, YAML configurations, and raster-alignment checks are implemented. Environmental acquisition, fitting, spatial evaluation, and final maps are subsequent milestones. No fitted model or performance result is claimed. The artwork illustrates the workflow and does not depict model predictions.
 
 ## Research question
 
@@ -21,6 +21,23 @@ Reproducible species distribution modelling using MaxEnt, climate data, elevatio
 The project will combine recorded occurrences with environmental predictors to fit a MaxEnt model, map potential suitability, and interpret the environmental relationships behind its predictions. Its intended applications are invasive-species surveillance, conservation planning, and identifying areas for field investigation.
 
 The species anchors the research question. The planned code will keep species selection, study extent, predictor selection, and model settings in configuration so the workflow can be adapted to other species.
+
+## Project stack
+
+This is a **presence–background, single-species SDM**, using occurrence records and raster predictors. The supplied workbook's abundance column is preserved for provenance; it is not a community abundance matrix or the model response.
+
+| Role | Tools | Installation stage |
+| :--- | :--- | :--- |
+| Occurrence audit | Python 3.11, NumPy, pandas, openpyxl, PyYAML | Base environment |
+| Raster and spatial processing | rasterio, geopandas, shapely, pyproj | `geo` extra |
+| MaxEnt-style fitting and evaluation | elapid, scikit-learn | `model` extra, includes `geo` |
+| Exploration and checks | JupyterLab, matplotlib, pytest, Git | `notebooks` and `dev` extras |
+| GIS inspection | QGIS and optional QGIS MCP integration | Separate desktop/server setup |
+| NDVI preparation | Google Earth Engine, Sentinel-2 surface reflectance | Separate authenticated project |
+
+Use **elapid**, with an explicitly recorded solver, feature settings, regularisation and background strategy. It is not assumed to reproduce Java MaxEnt settings or outputs exactly. The initial solver will be scikit-learn; glmnet is optional and has separate installation considerations. Verify the installed API before implementing fitting. [elapid installation and solver documentation](https://earth-chris.github.io/elapid/install/)
+
+statsmodels and other model comparisons can be added when needed. scikit-bio, PyMC, microbiome and ecopy are outside the first version. QGIS MCP and Earth Engine are planned integrations; this scaffold does not connect or authenticate them.
 
 ## A first look at the data
 
@@ -54,6 +71,8 @@ For Sentinel-2, calculate `NDVI = (B8 − B4) / (B8 + B4)` using near-infrared a
 
 Every final predictor must share a documented **CRS, cell size, grid origin, extent, and NoData mask**. Publish a variable inventory with units, sources, dates, transformations, and selection rationale.
 
+**Resolution policy:** use native 30 arc-second WorldClim climate (`1/120°`, approximately 1 km) as the common EPSG:4326 modelling grid. Aggregate finer elevation and NDVI to it. If a coarser climate source must be resampled, record its original resolution and the reason, enable the fallback explicitly, and label the result as resampled. Smaller cells do not create additional climate information. Native WorldClim 30 arc-second data are available, so artificial upsampling is unnecessary for the preferred workflow. See the [grid and fallback policy](docs/RESOLUTION.md).
+
 ## The modelling workflow
 
 <p align="center">
@@ -64,9 +83,9 @@ Every final predictor must share a documented **CRS, cell size, grid origin, ext
 
 1. **Curate occurrences.** Filter the focal species, check coordinates and duplicate records, map observations, and document exclusions and any spatial thinning.
 2. **Prepare environmental layers.** Acquire climate, elevation, and imagery; create NDVI; clip and align rasters; inspect coverage and predictor correlations.
-3. **Fit MaxEnt.** Justify the background region and sampling strategy, record model settings, and compare candidate feature classes and regularisation values. [MaxEnt guidance](https://doi.org/10.1111/j.1600-0587.2013.07872.x)
+3. **Fit elapid MaxEnt.** Justify the background region and sampling strategy, record model settings, and compare candidate feature classes and regularisation values inside training partitions. [MaxEnt guidance](https://doi.org/10.1111/j.1600-0587.2013.07872.x)
 4. **Evaluate predictions.** Design spatially separated validation where feasible. Report held-out AUC alongside omission behaviour, fold variability, and evidence of overfitting; explain how background selection and spatial dependence affect interpretation.
-5. **Interpret and communicate.** Export the suitability map, response curves, and jackknife results. Discuss ecological plausibility, uncertainty, and the limits of using suitability to guide invasion surveillance.
+5. **Interpret and communicate.** Export the suitability map, response curves, permutation importance and refit jackknife results. Document how these differ from Java-specific contributions or gain outputs. Discuss ecological plausibility, uncertainty, and the limits of using suitability to guide invasion surveillance.
 
 [MaxEnt](https://biodiversityinformatics.amnh.org/open_source/maxent/) relates occurrence localities to environmental grids. Treat its output here as modelled environmental suitability; interpreting it as probability of presence requires additional assumptions. Field verification and ecological context remain part of interpreting an invasion frontier.
 
@@ -87,15 +106,45 @@ These are planned deliverables. No suitability map, variable ranking, or perform
 
 ## Repository layout
 
-The repository currently contains:
+The preparation scaffold contains:
 
 ```text
 chromolaena-invasion-frontier/
 ├── README.md
+├── pyproject.toml                # Minimal base plus geo/model/notebooks/dev extras
+├── uv.lock                       # Resolved environment, including optional extras
+├── requirements.txt              # Pinned notebook + audit environment for pip
+├── .python-version               # Python 3.11
+├── .gitignore
 ├── Assignment - I_SE_2026.pdf
 ├── Sample Points_Species_dataset.xlsx
+├── config/
+│   ├── study_area.yaml           # Species, source columns, pending boundaries, 30s grid
+│   ├── predictors.yaml           # Climate, elevation, NDVI and resampling policy
+│   └── model.yaml                # Proposed elapid settings and spatial validation
+├── data/
+│   ├── manifest.csv              # Source inventory; planned is distinct from acquired
+│   ├── raw/                      # Immutable sources
+│   ├── interim/                  # Audit runs and processing intermediates
+│   └── processed/                # Validated modelling inputs
+├── notebooks/
+│   └── 01_occurrence_audit.ipynb  # Ready to run; no saved analytical outputs
+├── src/chromolaena_sdm/
+│   ├── occurrence.py             # Coordinate audit, exclusions, provenance
+│   ├── raster_validation.py      # Common-grid and effective-mask checks
+│   └── cli.py                    # Audit and raster-validation commands
+├── tests/
+│   ├── test_cli.py
+│   ├── test_occurrence.py
+│   └── test_rasters.py
+├── outputs/{maps,metrics,response_curves,models}/
+├── logs/
+├── references/literature.csv
 ├── docs/
-│   ├── PROJECT_BRAIN.md          # Research brief, decisions, and next steps
+│   ├── ARCHITECTURE.md            # Components, data contracts, tools and future modules
+│   ├── WORKFLOW.md                # Stages, commands and evaluation design
+│   ├── RESOLUTION.md              # Native 30s grid and explicit coarser-source fallback
+│   ├── PROJECT_BRAIN.md           # Research brief, decisions, and next steps
 │   └── assets/
 │       ├── frontier-banner.svg  # Custom vector artwork
 │       ├── workflow.svg         # Static workflow
@@ -104,18 +153,7 @@ chromolaena-invasion-frontier/
     └── generate_readme_assets.py # Rebuild documentation visuals
 ```
 
-The proposed modelling layout is:
-
-```text
-configs/        # Species, extent, grid, predictor, and model settings
-data/           # Raw references, intermediate layers, and processed inputs
-src/            # Reusable occurrence, raster, modelling, and evaluation code
-notebooks/      # Exploration and ecological interpretation
-outputs/        # Run-specific maps, models, diagnostics, and logs
-reports/        # Figures, tables, and the final report
-```
-
-These modelling directories will be introduced with their implementations. Track large raster inputs through manifests and checksums rather than adding them to ordinary Git history.
+Add predictor preparation, sampling, modelling, evaluation and mapping modules as their input contracts are resolved; their responsibilities are described in the [architecture](docs/ARCHITECTURE.md). Track large raster inputs through manifests and checksums rather than adding them to ordinary Git history.
 
 ## Getting started
 
@@ -124,9 +162,35 @@ git clone https://github.com/Shreyit/chromolaena-invasion-frontier.git
 cd chromolaena-invasion-frontier
 ```
 
-Start with the [project brain](docs/PROJECT_BRAIN.md) and [assignment brief](Assignment%20-%20I_SE_2026.pdf), then inspect the occurrence workbook. The first implementation milestone is a reproducible occurrence audit and species-filtered export.
+Use Python **3.11** (recommended) or 3.12. The project does not target the system's newer Python versions yet. With [uv](https://docs.astral.sh/uv/), install the audit, notebook and test environment:
 
-The planned tooling is **Python** for data and raster processing, **QGIS** for spatial inspection, **Google Earth Engine or Copernicus Data Space** for Sentinel-2 access, and **MaxEnt** for modelling. Dependency pins, installation instructions, and model execution commands will accompany the implementation.
+```bash
+uv sync --locked --extra notebooks --extra dev
+uv run --locked chromolaena-sdm audit-occurrences --output-dir data/interim/audit-001
+uv run --locked jupyter lab
+uv run --locked pytest
+```
+
+Open [01_occurrence_audit.ipynb](notebooks/01_occurrence_audit.ipynb). It inspects the supplied workbook and shows the audit flags, counts and candidate coordinates. It has no saved analysis outputs. Its optional export cell is disabled initially. Candidates still require confirmed CRS, study-boundary checks, cell consolidation and predictor coverage before modelling.
+
+For pip, `requirements.txt` contains the pinned audit, notebook and test environment plus the editable local package:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+jupyter lab
+```
+
+Install the geospatial or model stage only when ready:
+
+```bash
+uv sync --locked --extra notebooks --extra dev --extra geo
+# Later, after predictors and the validation design are ready:
+uv sync --locked --extra notebooks --extra dev --extra model
+```
+
+The lock records resolved versions for all extras; only selected extras are installed. Raster tests skip when `geo` is absent. There is no fitting command yet. Confirm boundaries, occurrence CRS and NDVI dates in `config/` before preparing modelling samples. See the [workflow](docs/WORKFLOW.md) and [assignment brief](Assignment%20-%20I_SE_2026.pdf).
 
 To rebuild the README visuals only, use Python with Pillow installed:
 
@@ -144,7 +208,9 @@ The [assignment brief](Assignment%20-%20I_SE_2026.pdf) requires the submission t
 
 - [x] Establish the project identity, research brief, and visual documentation.
 - [x] Inspect the supplied workbook and verify the focal-species record counts.
-- [ ] Export and validate focal-species occurrences; document the source CRS.
+- [x] Add the Python package, staged environment, starter notebook and occurrence-audit command.
+- [x] Specify the 30 arc-second grid policy and implement raster-alignment checks.
+- [ ] Complete geographic occurrence validation and confirm source CRS.
 - [ ] Define the study extent, accessible background, and common raster grid.
 - [ ] Acquire environmental layers and document the NDVI composite period.
 - [ ] Align predictors and assess their coverage and correlations.

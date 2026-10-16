@@ -1,0 +1,25 @@
+# Proposed settings only. No model-fitting command is implemented in this milestone.
+implementation: elapid.MaxentModel
+solver: sklearn
+random_state: 42
+candidate_settings:
+  feature_types: [l, lq, lqh]
+  beta_multiplier: [0.5, 1.0, 2.0, 4.0]
+prediction:
+  transform: cloglog
+  clamp: true
+background:
+  proposed_size: 10000
+  sampling: uniform_valid_cells_without_replacement
+  exclude_presence_cells: true
+  bias_correction: null
+validation:
+  method: spatial_blocks
+  proposed_folds: 5
+  block_size_m: null  # Justify from spatial dependence and check fold sample counts.
+  projected_crs: null  # Use a suitable metric CRS for distances and block construction.
+  nested_tuning: true
+  metrics: [presence_background_roc_auc, omission_rate]
+  omission_threshold: training_presence_10th_percentile
+importance:
+  methods: [held_out_permutation, refit_leave_one_variable_out, refit_single_variable]
