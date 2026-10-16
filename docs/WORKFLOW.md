@@ -19,12 +19,17 @@ validation are implemented now; the remaining stages are research milestones.
 ```bash
 uv sync --locked --extra dev --extra notebooks
 uv run --locked chromolaena-sdm audit-occurrences --output-dir data/interim/audit-001
-uv run --locked jupyter lab
 uv run --locked pytest
 ```
 
-Open `notebooks/01_occurrence_audit.ipynb`. The notebook performs its audit in
-memory; it writes nothing until the explicitly labelled optional export cell.
+Open the project folder in Cursor or VS Code and install the Python
+(`ms-python.python`) and Jupyter (`ms-toolsai.jupyter`) extensions. Open
+`notebooks/01_occurrence_audit.ipynb` and select the project's `.venv` Python
+interpreter using **Select Kernel → Python Environments**. ipykernel in the
+`notebooks` extra executes the cells inside the editor.
+
+The notebook performs its audit in memory; it writes nothing until the
+explicitly labelled optional export cell.
 The CLI audit refuses to overwrite an existing output directory; use a new run
 name for subsequent audits. Audit flags can overlap and their counts need not
 sum to the exclusion total. Original columns and source-row links are retained.

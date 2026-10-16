@@ -31,7 +31,7 @@ This is a **presence–background, single-species SDM**, using occurrence record
 | Occurrence audit | Python 3.11, NumPy, pandas, openpyxl, PyYAML | Base environment |
 | Raster and spatial processing | rasterio, geopandas, shapely, pyproj | `geo` extra |
 | MaxEnt-style fitting and evaluation | elapid, scikit-learn | `model` extra, includes `geo` |
-| Exploration and checks | JupyterLab, matplotlib, pytest, Git | `notebooks` and `dev` extras |
+| Exploration and checks | Cursor or VS Code, ipykernel, matplotlib, pytest, Git | Editor extensions plus `notebooks` and `dev` extras |
 | GIS inspection | QGIS and optional QGIS MCP integration | Separate desktop/server setup |
 | NDVI preparation | Google Earth Engine, Sentinel-2 surface reflectance | Separate authenticated project |
 
@@ -167,11 +167,12 @@ Use Python **3.11** (recommended) or 3.12. The project does not target the syste
 ```bash
 uv sync --locked --extra notebooks --extra dev
 uv run --locked chromolaena-sdm audit-occurrences --output-dir data/interim/audit-001
-uv run --locked jupyter lab
 uv run --locked pytest
 ```
 
-Open [01_occurrence_audit.ipynb](notebooks/01_occurrence_audit.ipynb). It inspects the supplied workbook and shows the audit flags, counts and candidate coordinates. It has no saved analysis outputs. Its optional export cell is disabled initially. Candidates still require confirmed CRS, study-boundary checks, cell consolidation and predictor coverage before modelling.
+Open the project folder in **Cursor or VS Code**, install the **Python** (`ms-python.python`) and **Jupyter** (`ms-toolsai.jupyter`) extensions, then open [01_occurrence_audit.ipynb](notebooks/01_occurrence_audit.ipynb). Choose **Select Kernel → Python Environments** and select the project's `.venv` interpreter (`.venv/bin/python` on macOS/Linux, `.venv/Scripts/python.exe` on Windows). The `notebooks` extra supplies ipykernel for executing cells inside the editor.
+
+The notebook inspects the supplied workbook and shows the audit flags, counts and candidate coordinates. It has no saved analysis outputs. Its optional export cell is disabled initially. Candidates still require confirmed CRS, study-boundary checks, cell consolidation and predictor coverage before modelling.
 
 For pip, `requirements.txt` contains the pinned audit, notebook and test environment plus the editable local package:
 
@@ -179,8 +180,9 @@ For pip, `requirements.txt` contains the pinned audit, notebook and test environ
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-jupyter lab
 ```
+
+Then open the notebook in Cursor or VS Code and select that virtual environment as its kernel.
 
 Install the geospatial or model stage only when ready:
 

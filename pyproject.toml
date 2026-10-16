@@ -23,7 +23,7 @@ geo = [
   "pyproj>=3.6,<4",
 ]
 model = ["chromolaena-sdm[geo]", "elapid>=1.0,<2", "scikit-learn>=1.5,<2"]
-notebooks = ["jupyterlab>=4,<5", "matplotlib>=3.8,<4"]
+notebooks = ["ipykernel>=6.29,<8", "matplotlib>=3.8,<4"]
 dev = ["pytest>=8,<10"]
 
 [project.scripts]

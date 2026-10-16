@@ -63,9 +63,11 @@ Add these modules with their implementations rather than empty functions:
 The base environment contains NumPy, pandas, openpyxl and PyYAML for the audit.
 Install rasterio, geopandas, shapely and pyproj through the `geo` extra when
 preparing predictors. The `model` extra adds elapid and scikit-learn. Optional
-notebook tools are separate. statsmodels and alternative algorithms can be added
-when an analysis needs them; scikit-bio, PyMC and community-ecology packages are
-outside the initial scope.
+notebook tools (ipykernel and matplotlib) are separate. Use Cursor or VS Code
+with the Python and Jupyter extensions to open `.ipynb` files, selecting the
+project's `.venv` interpreter as the kernel. statsmodels and alternative
+algorithms can be added when an analysis needs them; scikit-bio, PyMC and
+community-ecology packages are outside the initial scope.
 
 QGIS is a separate desktop application. QGIS MCP is an optional integration,
 not a pip dependency or a working connection supplied by this repository. Its

@@ -12,6 +12,7 @@ A living research and implementation brief for **chromolaena-invasion-frontier**
 | Geographic focus | India; analytical extent and background region to be justified |
 | Core method | Python elapid MaxEnt with climate, elevation, and Sentinel-2 NDVI predictors; explicitly use the scikit-learn solver initially |
 | Design principle | Species-specific research with configuration-driven, reusable processing code |
+| Notebook interface | Cursor or VS Code with Python/Jupyter extensions and the project's `.venv` ipykernel |
 | Current phase | Preparation scaffold: audit command, notebook, YAML configs and raster checks; modelling and ecological analysis remain pending |
 
 ## Verified inputs
