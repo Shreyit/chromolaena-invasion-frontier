@@ -1,6 +1,6 @@
 # Project brain
 
-A living research and implementation brief for **chromolaena-invasion-frontier**. Update it when a decision is resolved, a dataset is acquired, or an analysis is completed. The [README](../README.md) is the public overview.
+A living research brief for **chromolaena-invasion-frontier**. Update it when a decision is resolved, a dataset is acquired, or an analysis is completed. The [README](../README.md) is the public overview; [assignment.md](../assignment.md) is the required-work checklist.
 
 ## Identity and scope
 
@@ -11,9 +11,9 @@ A living research and implementation brief for **chromolaena-invasion-frontier**
 | Focal species | *Chromolaena odorata* |
 | Geographic focus | India; analytical extent and background region to be justified |
 | Core method | Python elapid MaxEnt with climate, elevation, and Sentinel-2 NDVI predictors; explicitly use the scikit-learn solver initially |
-| Design principle | Species-specific research with configuration-driven, reusable processing code |
+| Design principle | Notebook-first local research; short cells with visible pandas/NumPy operations and data checks |
 | Notebook interface | Cursor or VS Code with Python/Jupyter extensions and the project's `.venv` ipykernel |
-| Current phase | Preparation scaffold: audit command, notebook, YAML configs and raster checks; modelling and ecological analysis remain pending |
+| Current phase | Numeric occurrence audit in the notebook; geographic validation, raster preparation and modelling remain pending |
 
 ## Verified inputs
 
@@ -53,23 +53,12 @@ ID, False ID, LON, LAT, Species Na, Family, Vegetation, Life Form, No of Indi
 
 Coordinate ranges describe the workbook entries; they do not establish validity, national boundaries, CRS, or a cleaned sample size. Keep the original workbook unchanged. The assignment describes CSV occurrences, while the supplied artifact is XLSX; produce and document the species-filtered CSV during implementation.
 
-To reproduce the focal-species counts with Python and `openpyxl` installed, run this from the repository root:
-
-```python
-from openpyxl import load_workbook
-
-workbook = load_workbook(
-    "Sample Points_Species_dataset.xlsx", read_only=True, data_only=True
-)
-sheet = workbook["Sheet1"]
-rows = [
-    row for row in sheet.iter_rows(min_row=2, values_only=True)
-    if str(row[4]).strip() == "Chromolaena odorata"
-]
-print("Species records:", len(rows))
-print("Distinct coordinate pairs:", len({(row[2], row[3]) for row in rows}))
-workbook.close()
-```
+Recompute these counts in [01_occurrence_audit.ipynb](../notebooks/01_occurrence_audit.ipynb).
+The notebook reads Excel directly, preserves source rows and keeps the coordinate
+checks, duplicate review and provisional candidate selection visible in small cells.
+The audit reproduces 1,443 focal records, 1,303 unique coordinate pairs and 140
+additional records at repeated coordinates. Source CRS and geographic validity
+remain unresolved.
 
 ## Decisions still to resolve
 
@@ -94,11 +83,13 @@ WorldClim's 1970–2000 baseline and a recent Sentinel-2 composite represent dif
 Implementation details are maintained in [architecture](ARCHITECTURE.md),
 [workflow](WORKFLOW.md) and [resolution policy](RESOLUTION.md). The initial
 notebook is [01_occurrence_audit.ipynb](../notebooks/01_occurrence_audit.ipynb).
-The scaffold records scientific decisions as unresolved `null` settings rather
-than silently selecting boundaries, NDVI periods or spatial block sizes.
+The notebook uses visible parameters and direct library calls. Separate source
+modules, CLI commands and test files have been removed. `config/` retains
+planning templates for unresolved decisions; it is not read by the current
+notebook. Record actual analysis settings and their rationale in notebook cells.
 
 1. **Occurrence audit:** export the focal species with source identifiers; validate numeric coordinates, CRS, and spatial plausibility; create an exclusions log and an occurrence map.
-2. **Spatial contract:** specify study boundary, background region, output grid, and shared mask in configuration.
+2. **Spatial decisions:** specify study boundary, background region, output grid and shared mask in notebook cells and notes.
 3. **Environmental preparation:** acquire and inventory sources, compute NDVI, align rasters, and record checksums and transformations.
 4. **Modelling:** prepare presence and background inputs, run documented candidate settings, and save configuration and logs per run.
 5. **Evaluation and interpretation:** compare validation results, inspect curves and jackknife outputs, export maps, and discuss limitations.
@@ -109,9 +100,9 @@ Each milestone should produce inspectable artifacts before the next stage depend
 ## Reproducibility contract
 
 - Keep raw observations immutable and link cleaned records back to source identifiers.
-- Put species, extents, dates, raster settings, and model settings in configuration.
+- Keep species, extents, dates, raster settings and model settings visible in the notebook.
 - Record source URLs, dataset versions, acquisition dates, checksums, and processing steps.
-- Pin the computational environment when code is introduced; save seeds and software versions with each run.
+- Recreate the locked environment; save seeds and software versions with each analysis run.
 - Preserve counts and exclusion reasons through occurrence processing; verify raster alignment before modelling.
 - Separate source inputs, intermediate products, model artifacts, and publication figures.
 - Label illustrative artwork and actual model outputs clearly; publish measured results only after evaluation.

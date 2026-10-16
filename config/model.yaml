@@ -1,4 +1,4 @@
-# Proposed settings only. No model-fitting command is implemented in this milestone.
+# Planning template only. Add fitting cells after predictor preparation.
 implementation: elapid.MaxentModel
 solver: sklearn
 random_state: 42

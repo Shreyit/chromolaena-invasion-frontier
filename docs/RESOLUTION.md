@@ -41,7 +41,8 @@ record the reason, source resolution and product version, and set
 `climate.resampling.allow_coarser_source: true` in a run-specific config with a
 non-empty justification. The alignment stage must then use bilinear resampling
 onto the same reference grid and save both source and output resolutions.
-That alignment/fallback command is a subsequent implementation milestone.
+The alignment and fallback cells will be added to the notebook when predictor
+processing begins.
 
 Upsampling produces smaller output cells; it does **not** recover finer climate
 information or improve measured spatial accuracy. Label a fallback as
