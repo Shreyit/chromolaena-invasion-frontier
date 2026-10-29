@@ -1,5 +1,0 @@
-dataset,path,source_url,version,acquired_at_utc,sha256,crs,native_resolution_arcseconds,output_resolution_arcseconds,status
-occurrences,Sample Points_Species_dataset.xlsx,,supplied,,,,,,supplied_crs_unconfirmed
-climate,data/raw/worldclim_2_1_30s,https://www.worldclim.org/data/worldclim21.html,2.1,,,,30,30,planned
-elevation,data/raw/elevation,,,,,,,,planned
-ndvi,data/raw/ndvi,https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED,,,,,,,planned

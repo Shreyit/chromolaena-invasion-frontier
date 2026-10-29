@@ -1,24 +1,17 @@
+# Environment
 .venv/
 __pycache__/
 *.py[cod]
-*.egg-info/
-.pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
 .env
 .env.*
-!.env.example
-.aws/
-build/
-dist/
-/data/raw/*
-/data/interim/*
-/data/processed/*
-!/data/raw/.gitkeep
-!/data/interim/.gitkeep
-!/data/processed/.gitkeep
-/outputs/*/*
-!/outputs/*/.gitkeep
-/logs/*
-!/logs/.gitkeep
-*.qgz~
+
+# Data and generated outputs (large; regenerate or keep locally)
+data/raw/*
+data/interim/*
+data/processed/*
+outputs/*
+*.tif
+*.tiff
+*.tif.aux.xml
