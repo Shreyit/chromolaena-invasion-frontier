@@ -1,0 +1,8 @@
+{
+  "source": "Sentinel-2 October\u2013December 2025 temporal mean at 30 arc-seconds",
+  "period": "October\u2013December 2025 seasonal mean",
+  "valid_Odisha_fraction": 1.0,
+  "common_predictor_fraction": 0.9984895661497856,
+  "observation_counts_available": true,
+  "status": "Exploratory: occurrences confirmed WGS84"
+}

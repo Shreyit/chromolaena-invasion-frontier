@@ -1,4 +1,4 @@
-# Environment
+# Environment (rebuild with: uv sync --all-extras)
 .venv/
 __pycache__/
 *.py[cod]
@@ -6,12 +6,3 @@ __pycache__/
 .DS_Store
 .env
 .env.*
-
-# Data and generated outputs (large; regenerate or keep locally)
-data/raw/*
-data/interim/*
-data/processed/*
-outputs/*
-*.tif
-*.tiff
-*.tif.aux.xml

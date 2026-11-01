@@ -1,0 +1,39 @@
+{
+  "complete_region": true,
+  "start_date": "2025-10-01",
+  "end_date_exclusive": "2026-01-01",
+  "collection": "COPERNICUS/S2_SR_HARMONIZED",
+  "grid": {
+    "crs": "EPSG:4326",
+    "shape": [
+      572,
+      733
+    ],
+    "transform": [
+      0.008333333333333333,
+      0.0,
+      81.38333333333331,
+      0.0,
+      -0.008333333333333333,
+      22.575000000000003
+    ],
+    "bounds": [
+      81.38333333333331,
+      17.808333333333337,
+      87.49166666666665,
+      22.575000000000003
+    ],
+    "study_area": "Odisha"
+  },
+  "mosaic_sha256": "07d56fa381834a2e5784fc677a17c812d5aed7d0331344e79c891bd7e6d94613",
+  "minimum_granules": 3,
+  "clear_scl_classes": [
+    4,
+    5,
+    6
+  ],
+  "processing_method": "per-granule NDVI evaluated at requested 30-arcsecond scale, then temporal mean; provider pyramid selection; no explicit native-10m spatial aggregation",
+  "clear_area_fraction_threshold": null,
+  "coverage_percent": 100.0,
+  "downloaded_utc": "2026-10-29T00:17:21.150929+00:00"
+}

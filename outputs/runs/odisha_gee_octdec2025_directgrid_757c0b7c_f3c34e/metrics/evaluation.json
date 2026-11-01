@@ -1,0 +1,25 @@
+{
+  "development_training_auc": 0.8779192523689536,
+  "heldout_presence_background_auc": 0.7508592321755028,
+  "heldout_omission_at_training_T10": 0.4666666666666667,
+  "heldout_auc_bootstrap_95ci": [
+    0.6675143205362584,
+    0.8235585009140766
+  ],
+  "heldout_omission_bootstrap_95ci": [
+    0.3,
+    0.6333333333333333
+  ],
+  "bootstrap_replicates": 2000,
+  "heldout_background_above_T10": 0.2146252285191956,
+  "training_T10_threshold": 0.2652951103189031,
+  "distance_only_heldout_auc": 0.3990371724558196,
+  "train_test_auc_gap": 0.12706002019345086,
+  "nested_spatial_auc_mean": 0.8234522914353325,
+  "nested_spatial_auc_sd": 0.06671562051381867,
+  "development_presences": 292,
+  "heldout_presences": 30,
+  "development_background": 7247,
+  "heldout_background": 2735,
+  "minimum_test_to_training_presence_km": 41.55072983602415
+}
