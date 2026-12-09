@@ -1,0 +1,41 @@
+state_ut,area_km2,suitable_km2,suitable_percent,mean_suitability
+Odisha,155739,91905,59.0,0.434
+Karnataka,192467,71790,37.3,0.28
+West Bengal,85079,64030,75.3,0.448
+Andhra Pradesh,163145,48521,29.7,0.268
+Assam,78597,44202,56.2,0.368
+Kerala,38697,36159,93.4,0.623
+Chhattisgarh,135560,32314,23.8,0.184
+Tamil Nadu,130332,26834,20.6,0.196
+Jharkhand,80041,22766,28.4,0.249
+Mizoram,21114,20952,99.2,0.646
+Meghalaya,22469,18365,81.7,0.623
+Manipur,22402,17933,80.1,0.433
+Arunachal Pradesh,82202,16793,20.4,0.168
+Bihar,94350,15084,16.0,0.125
+Nagaland,16605,13611,82.0,0.419
+Maharashtra,308109,13595,4.4,0.049
+Telangana,112420,10209,9.1,0.121
+Tripura,10491,9823,93.6,0.62
+Andaman and Nicobar,7244,7130,98.4,0.76
+Uttarakhand,53473,4438,8.3,0.092
+Goa,3649,2459,67.4,0.371
+Sikkim,7113,1846,25.9,0.165
+Madhya Pradesh,308951,1646,0.5,0.011
+Uttar Pradesh,241411,1182,0.5,0.01
+Puducherry,491,192,39.2,0.271
+Lakshadweep,30,19,63.9,0.565
+Gujarat,183178,4,0.0,0.006
+Rajasthan,342799,0,0.0,0.001
+Delhi,1490,0,0.0,0.001
+Disputed (Madhya Pradesh and Gujarat),2,0,0.0,0.104
+Disputed (Madhya Pradesh and Rajasthan),17,0,0.0,0.0
+Chandigarh,114,0,0.0,0.008
+Punjab,50415,0,0.0,0.004
+Jammu And Kashmir,54668,0,0.0,0.004
+"Disputed (West Bengal , Bihar and Jharkhand)",16,0,0.0,0.126
+Haryana,44262,0,0.0,0.003
+Himachal Pradesh,55906,0,0.0,0.024
+Dadra and Nagar Haveli and Daman and Diu,583,0,0.0,0.03
+Ladakh,168223,0,0.0,0.0
+Disputed (Rajathan and Gujarat),16,0,0.0,0.008

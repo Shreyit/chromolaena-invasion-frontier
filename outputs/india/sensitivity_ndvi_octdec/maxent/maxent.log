@@ -1,0 +1,14 @@
+[    0.0s] Python MaxEnt (Java objective, elapid 1.0.4 features), Java-style run for Chromolaena_odorata
+[    0.0s] Variables: ndvi elev bio12 bio15 bio04 bio02 bio14
+[    2.0s] Grid 3641 x 3509 cells, 4176378 valid cells in study area
+[    4.6s] Read 1443 records; 1438 with data; 1232 after removing duplicates per cell
+[    4.6s] 924 training samples, 308 test samples (randomtestpoints=25)
+[    4.6s] 10922 points used to determine the Maxent distribution (background points and presence points)
+[    4.6s] Feature types: linear, quadratic, product, hinge (lqph); beta multiplier 1.0
+[    4.6s] Fitting full model
+[    8.5s] Regularized training gain is 1.220, training AUC is 0.903, unregularized training gain is 1.315
+[    8.5s] Test gain 1.384, test AUC 0.909
+[    8.7s] Jackknife: 14 refits (leave each variable out, then each variable alone)
+[   33.0s] Writing file /Users/shreyitsinha/code/chromolaena-invasion-frontier/outputs/india/sensitivity_ndvi_octdec/maxent/Chromolaena_odorata.asc
+[   41.4s] Writing plots
+[   43.8s] Ending

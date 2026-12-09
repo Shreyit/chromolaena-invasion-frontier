@@ -1,0 +1,6 @@
+held_out_region,region_centre_lon,region_centre_lat,test_presences,training_presences,dropped_in_buffer,background_in_region,training_auc,test_auc_vs_india_background,test_auc_vs_region_background,test_omission_at_T10
+1,76.11,12.78,302,930,0,2618,0.9462,0.7853,0.8256,0.5232
+2,83.7,19.62,442,789,1,3793,0.9315,0.9269,0.9241,0.0452
+3,87.65,25.23,294,934,4,2779,0.9412,0.8317,0.9346,0.534
+4,92.09,25.03,170,1059,3,786,0.9534,0.944,0.6721,0.0706
+5,92.79,11.34,24,1208,0,24,0.9407,0.7763,0.4809,0.8333

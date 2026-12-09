@@ -1,7 +1,7 @@
 [project]
 name = "chromolaena-invasion-frontier"
 version = "0.1.0"
-description = "MaxEnt habitat suitability model for Chromolaena odorata in Odisha, India"
+description = "India-wide MaxEnt habitat suitability study for Chromolaena odorata"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [

@@ -1,0 +1,11 @@
+metric,annual NDVI (main),Oct–Dec NDVI (sensitivity)
+Training AUC,0.898,0.903
+Test AUC (random 25%),0.906,0.909
+Test AUC SD (DeLong),0.005,0.005
+Regularized training gain,1.19,1.22
+Test gain,1.352,1.384
+Spatial CV AUC vs India background (mean),0.836,0.853
+Spatial CV AUC within held-out region (mean),0.763,0.768
+Spatial CV omission at T10 (mean),0.427,0.401
+"Suitable area, % of India (MTSS threshold)",18.138,
+Cell-wise correlation of suitability maps,,0.975

@@ -1,9 +1,0 @@
-{
-  "final_training_T10": 0.21540528535771572,
-  "screening_area_inside_M_and_ranges_km2": 49356.71086358093,
-  "common_coverage_percent": 99.84895661497856,
-  "valid_projection_cells": 193691,
-  "environmentally_novel_cells": 129,
-  "outside_calibration_region_cells": 2412,
-  "full_refit_training_auc_not_independent": 0.8709287925696594
-}

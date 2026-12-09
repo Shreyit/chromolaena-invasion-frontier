@@ -1,86 +1,79 @@
-# *Chromolaena odorata* habitat suitability in Odisha — MaxEnt
+# *Chromolaena odorata* habitat suitability across India
 
-Statistical Ecology Assignment I (TISS, BS Analytics and Sustainability Studies).
-Species distribution model for the invasive shrub *Chromolaena odorata* in
-Odisha, India, using WorldClim climate, SRTM-derived elevation and Sentinel-2
-NDVI with a Python MaxEnt implementation (`elapid`).
+Statistical Ecology Assignment I, TISS. A national presence–background species distribution study using WorldClim climate, elevation and Sentinel-2 NDVI on a **30 arc-second** grid (approximately 1 km).
 
-## Run it
+[Explore the results](notebooks/india_analysis.ipynb) · [Assignment checklist](assignment.md) · [Reproduce the study](docs/WORKFLOW.md) · [Report plan](docs/REPORT_PLAN.md) · [Report PDF](docs/report/latex/main.pdf)
+
+## Start here
 
 ```bash
-uv sync --all-extras          # once: creates .venv from uv.lock
-.venv/bin/python scripts/run_notebook.py
+uv sync --locked --extra model --extra notebooks
 ```
 
-Or open `notebooks/odisha_assignment.ipynb`, select the `.venv` kernel and
-**Run All**. The run writes a folder under `outputs/runs/<run_id>/` with maps,
-metrics, tables, saved models, an offline HTML report and the outcomes ZIP.
-`data/interim/latest_model_run.json` points to the latest run.
+Open [india_analysis.ipynb](notebooks/india_analysis.ipynb) in Cursor or VS Code, select the project's `.venv` Python kernel, and run its short cells. It reads the completed national tables and figures without refitting the model or rewriting outputs. Python and Jupyter extension recommendations are included in `.vscode/extensions.json`.
 
-## Layout
+For pip, install [requirements.txt](requirements.txt) in a Python 3.11 virtual environment. Earth Engine access is optional and needed only to acquire NDVI again.
 
+## Study and inputs
+
+| Input | Location | Details |
+| :--- | :--- | :--- |
+| Occurrences | `data/raw/occurrences/` | Supplied workbook; 1,443 focal records, 1,303 distinct coordinate pairs. |
+| National boundaries | `data/raw/boundaries/` | Survey of India outline and state boundaries. |
+| BIO1–BIO19 and elevation | `data/raw/predictors_india/` | WorldClim 2.1 climate (1970–2000) and SRTM-derived elevation, 30 arc-seconds. |
+| Sentinel-2 source exports | `data/raw/ndvi/` | India-wide annual 2025 NDVI and October–December sensitivity composite. |
+| Aligned NDVI and provenance | `data/processed/predictors_india/` | Boundary-masked national rasters, clear-granule counts and processing records. |
+| Grid and source inventories | `data/raw/national/` | EPSG:4326 reference grid, geographic review and environmental inventory. |
+
+The national grid has **3,641 rows × 3,509 columns**. Angular cells are not equal-area squares. Climate is used at its published 30 arc-second resolution; NDVI is evaluated at that requested scale in Earth Engine. This NDVI processing does not explicitly average every native 10 m pixel. See [NDVI methods](docs/NDVI_METHOD.md).
+
+After coordinate, boundary, coverage and cell-duplication checks, **1,232 presence cells** enter the model. The retained predictors are **NDVI, elevation, BIO12, BIO15, BIO4, BIO2 and BIO14**. Annual NDVI is the main input; October–December is a sensitivity analysis.
+
+## Saved results
+
+| Measure | National result |
+| :--- | ---: |
+| Training presences / random-test presences | 924 / 308 |
+| Training AUC | 0.8985 |
+| Random-test AUC | 0.9065 |
+| Five-region spatial CV AUC vs India background, mean ± SD | 0.8357 ± 0.1015 |
+| Spatial CV AUC within held-out regions, mean ± SD | 0.7634 ± 0.1943 |
+| Spatial CV omission at the training T10 threshold, mean | 42.73% |
+
+Sources: [MaxEnt results](outputs/india/maxent/maxentResults.csv) and [spatial CV summary](outputs/india/spatial_validation/spatial_cv_summary.json). These are saved run results, not new runs performed during repository cleanup.
+
+Random-test AUC measures ranking near sampled environments; spatial validation exposes weaker transfer between regions. Background cells are not confirmed absences. Suitability does not establish occupancy or inevitable invasion.
+
+The model is a **Python MaxEnt implementation using elapid feature/regularisation tools and a custom penalised MaxEnt objective**, with Java-style output files. It is not a Java MaxEnt run or a call to `elapid.MaxentModel`. The contribution percentages are approximations; report the implementation and interpretation accurately.
+
+## Repository layout
+
+```text
+assignment.md                  required tasks and submission checklist
+notebooks/india_analysis.ipynb  short cells for national results and figures
+config/analysis.json           national variable-screening settings
+scripts/                       existing national processing/modelling scripts
+  earth_engine_ndvi_export.js  annual/seasonal NDVI export recipe
+  prepare_india_ndvi.py        align and mask NDVI exports
+  india_select_variables.py   correlation screening and variable inventory
+  maxent_java_style.py        national model and Java-style diagnostics
+  india_spatial_validation.py buffered five-region cross-validation
+  india_report_figures.py     preparation figures and outcomes ZIP
+  india_report_plots.py       national report figures and tables
+  india_extra_analyses.py     survey priority and environmental novelty
+  download_india_ndvi.py      optional authenticated seasonal download
+data/raw/                     original national inputs
+data/processed/               aligned national NDVI and provenance
+outputs/india/                main results and sensitivity analysis
+docs/                         assignment PDF, workflow, methods and report
 ```
-config/analysis.json        model settings (seed, background, spatial CV, tuning grid)
-notebooks/                  the single analysis notebook
-scripts/
-  run_notebook.py           executes the notebook end to end
-  download_direct_seasonal.py   re-downloads the NDVI from Earth Engine
-  ndvi_handoff.py           validates the NDVI file against its provenance
-docs/
-  assignment_brief.pdf      the assignment
-  REPORT_PLAN.md            report structure, figures, tables, references
-  SEASONAL_NDVI_RATIONALE.md  why October–December
-data/raw/                   unchanged inputs
-data/interim, processed/    derived products (regenerated by the notebook)
-outputs/runs/               model outcomes
-```
 
-## Inputs (`data/raw/`)
+The existing national analysis scripts are retained because they produced the completed results. The notebook provides a readable way to examine them. The modelling script defaults to India and the seven retained national predictors. `config/analysis.json` controls variable screening; model and spatial-validation settings are explicit in the [reproduction commands](docs/WORKFLOW.md).
 
-| Input | Path | Source |
-|---|---|---|
-| Occurrences | `occurrences/Sample Points_Species_dataset.xlsx` | Supplied with the assignment; WGS84 lat/long |
-| Boundaries | `boundaries/india_soi_states.gpkg`, `india_soi_outline.geojson` | Survey of India |
-| Climate + elevation | `predictors_india/bio1–19.tif`, `elevation.tif` | WorldClim 2.1, 30 arc-seconds, India-wide |
-| NDVI | `ndvi/Odisha_S2_mean_NDVI_2025_OctDec_DIRECT_1KM.tif` + `.provenance.json` | Sentinel-2 L2A via Earth Engine |
-| National context | `national/` | India grid, national occurrence review, variable inventory |
+National inputs, aligned layers, result tables, maps, coefficients, report source and PDF are tracked. Large `.asc` grids, generated ZIPs, download caches and `submission/` remain local. Regenerate grids and the outcomes ZIP with the documented workflow. Previous regional runs and intermediate setup artifacts are removed from the current repository; existing Git history is preserved.
 
-The data files are included in the repository.
+## Report
 
-### NDVI
+The current [PDF](docs/report/latex/main.pdf) and [LaTeX source](docs/report/latex/main.tex) use the latest existing report revision, with one canonical filename each. The [Word document](docs/report/Shreyit_m2024bsass027_Chromolaena_odorata.docx) and [reference notes](docs/report/references.md) are retained. See [report notes](docs/report/README.md) for build details.
 
-- `COPERNICUS/S2_SR_HARMONIZED`, 2025-10-01 to 2025-12-31, temporal mean.
-- Cloud mask: Cloud Score+ `cs_cdf` ≥ 0.6; at least 3 clear observations per cell.
-- Computed by Earth Engine at the 30-arc-second model grid (aligned to
-  WorldClim), not by averaging native 10 m pixels.
-- 100% coverage of Odisha. Band 2 counts contributing granules.
-- The earlier SCL-masked version is in `data/raw/ndvi/archive_scl_mask_v1/`
-  (r = 0.997 with the current file).
-
-Re-download (needs Earth Engine authentication):
-`.venv/bin/python scripts/download_direct_seasonal.py`
-
-## Design
-
-- 323 presence cells (one per ~1 km cell) and 10,000 background cells within
-  100 km of presences, clipped to Odisha.
-- Four geographic regions; the easternmost (30 presences) is held out entirely.
-  The other three give nested spatial cross-validation with a 20 km buffer.
-- Predictors screened at |r| < 0.8 with an ecological priority order, at most 7:
-  ndvi, elevation, bio6, bio12, bio15, bio14, bio3.
-- Tuned with a one-standard-error rule → linear features, regularisation 4.
-
-## Results (run `odisha_gee_octdec2025_directgrid_757c0b7c_f3c34e`)
-
-| Metric | Value |
-|---|---|
-| Held-out AUC | 0.751 (bootstrap 95% CI 0.668–0.824) |
-| Nested spatial CV AUC | 0.823 ± 0.067 |
-| Training AUC | 0.878 |
-| Held-out omission at T10 | 46.7% |
-| Most important variable | NDVI |
-
-Suitability is relative habitat suitability, not confirmed occupancy. See the
-HTML report's limitations section and `docs/REPORT_PLAN.md`.
-
-The assessed PDF report must be written by the student.
+The supplied [assignment](docs/assignment_brief.pdf) requires a student-authored report of approximately 2,500–3,000 words, Times New Roman 12 pt, cited figures/tables/data, and a ZIP of model outcomes. Confirm those requirements before submission using [assignment.md](assignment.md).

@@ -1,0 +1,12 @@
+{
+  "threshold": 0.2972,
+  "gap_km": 50,
+  "suitable_km2": 593802,
+  "suitable_far_from_records_km2": 193455,
+  "suitable_far_from_records_percent_of_suitable": 32.6,
+  "novel_km2": 1788127,
+  "novel_percent_of_india": 54.6,
+  "novel_suitable_km2": 9432,
+  "novel_driver_top": "BIO2",
+  "presence_mess_median_andaman": null
+}

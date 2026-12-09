@@ -6,3 +6,22 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+
+# Large or regenerable exports (kept locally; rerun the documented pipeline)
+*.asc
+*.zip
+*.partial.tif
+/data/interim/
+
+# LaTeX build files
+*.aux
+*.out
+*.synctex.gz
+docs/report/latex/*.log
+
+# Word lock files and local backups
+~$*
+.*backup*
+
+# Local-only folders
+submission/

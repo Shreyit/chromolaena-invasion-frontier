@@ -1,0 +1,52 @@
+{
+  "product": "ndvi_annual",
+  "study_area": "India",
+  "source_file": "data/raw/ndvi/India_S2_mean_NDVI_2025_DIRECT_1KM.tif",
+  "source_sha256": "181cc137d91a34b1d93ce4efddf7f50c1957cc463d95d48cf85234e26632cd81",
+  "output_sha256": "53b5ef5b4a1d622bf18f9288b9d0ebe68104557b6861b5a43fca0bf8bb54c758",
+  "exported_with": "Earth Engine Code Editor, Export.image.toDrive (crs EPSG:4326, crsTransform = WorldClim grid)",
+  "collection": "COPERNICUS/S2_SR_HARMONIZED",
+  "start_date": "2025-01-01",
+  "end_date_exclusive": "2026-01-01",
+  "cloud_mask": "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED cs_cdf >= 0.6",
+  "ndvi": "(B8 - B4) / (B8 + B4)",
+  "processing_method": "per-granule NDVI evaluated at the requested 30-arcsecond scale, then temporal mean; provider pyramid selection; no explicit native-10m spatial aggregation",
+  "minimum_granules": 3,
+  "grid": {
+    "crs": "EPSG:4326",
+    "shape": [
+      3641,
+      3509
+    ],
+    "transform": [
+      0.008333333333333333,
+      0.0,
+      68.17499999999998,
+      0.0,
+      -0.008333333333333333,
+      37.09166666666667
+    ],
+    "bounds": [
+      68.17499999999998,
+      6.75,
+      97.41666666666669,
+      37.09166666666667
+    ],
+    "boundary": "india_soi_boundary.gpkg",
+    "resolution_arcseconds": 30,
+    "national_boundary_preserved": true,
+    "occurrence_crs_confirmed": false
+  },
+  "boundary": "data/raw/boundaries/india_soi_outline.geojson",
+  "post_processing": "cropped export from 3510 to 3509 columns (extra east column was empty); masked to Survey of India boundary; NDVI set to NoData where granules < 3",
+  "india_cells": 4181737,
+  "ndvi_valid_cells": 4181735,
+  "coverage_percent": 100.0,
+  "ndvi_median": 0.4193,
+  "granules_min_median_max": [
+    1.0,
+    57.0,
+    769.0
+  ],
+  "processed_utc": "2026-11-01T09:51:23.704986+00:00"
+}

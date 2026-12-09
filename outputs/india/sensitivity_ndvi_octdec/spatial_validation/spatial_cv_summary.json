@@ -1,0 +1,27 @@
+{
+  "variables": [
+    "ndvi",
+    "elev",
+    "bio12",
+    "bio15",
+    "bio04",
+    "bio02",
+    "bio14"
+  ],
+  "features": [
+    "linear",
+    "quadratic",
+    "product",
+    "hinge"
+  ],
+  "beta_multiplier": 1.0,
+  "regions": 5,
+  "buffer_km": 20,
+  "ndvi": "data/processed/predictors_india/ndvi_octdec.tif",
+  "mean_training_auc": 0.9426,
+  "mean_test_auc_vs_india_background": 0.8528,
+  "mean_test_auc_vs_region_background": 0.7675,
+  "mean_test_omission_at_T10": 0.4013,
+  "sd_test_auc_vs_india_background": 0.0785,
+  "sd_test_auc_vs_region_background": 0.1917
+}

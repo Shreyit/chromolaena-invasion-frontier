@@ -1,0 +1,11 @@
+{
+  "variables": [
+    "ndvi",
+    "elev",
+    "bio12",
+    "bio15",
+    "bio04",
+    "bio02",
+    "bio14"
+  ]
+}
