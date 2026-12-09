@@ -22,6 +22,3 @@ docs/report/latex/*.log
 # Word lock files and local backups
 ~$*
 .*backup*
-
-# Local-only folders
-submission/

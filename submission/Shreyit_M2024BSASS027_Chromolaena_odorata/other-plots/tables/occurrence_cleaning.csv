@@ -1,0 +1,9 @@
+step,records
+Chromolaena odorata records in supplied workbook,1443
+Missing / non-numeric coordinates,0
+"Coordinates out of range or at 0,0",0
+Exact duplicate coordinates (additional copies),140
+Distinct coordinates,1303
+Records outside the Survey of India boundary,3
+Records without predictor data (outside boundary or coastal NoData),5
+Presence cells used by MaxEnt (one per 30 arc-second cell),1232

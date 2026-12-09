@@ -1,0 +1,23 @@
+variable,description,units,source,period,reference_resolution,retained,decision
+bio1,Annual mean temperature,degC,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with elev
+bio2,Mean diurnal temperature range,degC,WorldClim 2.1,1970-2000,30 arc-seconds,True,retained
+bio3,Isothermality,%,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with bio04
+bio4,Temperature seasonality,temperature SD x 100,WorldClim 2.1,1970-2000,30 arc-seconds,True,retained
+bio5,Maximum temperature of warmest month,degC,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with elev
+bio6,Minimum temperature of coldest month,degC,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with elev
+bio7,Temperature annual range,degC,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with bio04
+bio8,Mean temperature of wettest quarter,degC,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with elev
+bio9,Mean temperature of driest quarter,degC,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with elev
+bio10,Mean temperature of warmest quarter,degC,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with elev
+bio11,Mean temperature of coldest quarter,degC,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with elev
+bio12,Annual precipitation,mm,WorldClim 2.1,1970-2000,30 arc-seconds,True,retained
+bio13,Precipitation of wettest month,mm,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with bio12
+bio14,Precipitation of driest month,mm,WorldClim 2.1,1970-2000,30 arc-seconds,True,retained
+bio15,Precipitation seasonality,coefficient of variation (%),WorldClim 2.1,1970-2000,30 arc-seconds,True,retained
+bio16,Precipitation of wettest quarter,mm,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with bio12
+bio17,Precipitation of driest quarter,mm,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: |r| >= 0.8 with bio14
+bio18,Precipitation of warmest quarter,mm,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: predictor cap reached
+bio19,Precipitation of coldest quarter,mm,WorldClim 2.1,1970-2000,30 arc-seconds,False,not retained: predictor cap reached
+elevation,SRTM-derived elevation,m,WorldClim SRTM-derived elevation,static terrain,30 arc-seconds,True,retained
+ndvi,"Mean NDVI (Sentinel-2 surface reflectance, Cloud Score+ masked)",dimensionless,Copernicus Sentinel-2 via Google Earth Engine,2025-01-01 to 2025-12-31,30 arc-seconds,True,retained
+slope,Slope derived from elevation,degrees,Derived from SRTM-based WorldClim elevation,static,30 arc-seconds,False,not retained: predictor cap reached

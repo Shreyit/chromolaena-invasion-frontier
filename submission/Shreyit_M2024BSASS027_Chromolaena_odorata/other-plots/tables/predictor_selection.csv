@@ -1,0 +1,23 @@
+priority,variable,retained,most_correlated_retained,r,decision
+1,ndvi,True,,,retained
+2,elev,True,ndvi,-0.416,retained
+3,bio06,False,elev,-0.91,not retained: |r| >= 0.8 with elev
+4,bio12,True,ndvi,0.605,retained
+5,bio15,True,elev,-0.506,retained
+6,bio04,True,elev,0.555,retained
+7,bio02,True,bio12,-0.588,retained
+8,bio05,False,elev,-0.902,not retained: |r| >= 0.8 with elev
+9,bio14,True,bio15,-0.542,retained
+10,bio03,False,bio04,-0.866,not retained: |r| >= 0.8 with bio04
+11,bio01,False,elev,-0.984,not retained: |r| >= 0.8 with elev
+12,bio13,False,bio12,0.921,not retained: |r| >= 0.8 with bio12
+13,bio07,False,bio04,0.896,not retained: |r| >= 0.8 with bio04
+14,bio16,False,bio12,0.956,not retained: |r| >= 0.8 with bio12
+15,bio17,False,bio14,0.918,not retained: |r| >= 0.8 with bio14
+16,bio10,False,elev,-0.963,not retained: |r| >= 0.8 with elev
+17,bio11,False,elev,-0.94,not retained: |r| >= 0.8 with elev
+18,bio08,False,elev,-0.937,not retained: |r| >= 0.8 with elev
+19,bio09,False,elev,-0.915,not retained: |r| >= 0.8 with elev
+20,bio18,False,bio12,0.691,not retained: predictor cap reached
+21,bio19,False,bio12,0.436,not retained: predictor cap reached
+22,slope,False,elev,0.72,not retained: predictor cap reached
